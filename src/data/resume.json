@@ -49,16 +49,16 @@
           "Freed stuck Unreal render workers in 2 to 6 seconds instead of 10 to 12 minutes by tracing Deadline’s cancel hooks and killing the whole process tree.",
           "Added early detection for Unreal out-of-memory crashes, which had been failing near the end of 4-hour jobs and restarting from frame 1.",
           "Added live pool and group menus to the Unreal Deadline submitter in C++, pulled from the Deadline Web Service API.",
-          "Fixed tiled V-Ray renders that never stitched and added multipart EXR tile stitching, now used for all Maya EXR stitching."
+          "Added multipart EXR tile stitching for tiled V-Ray renders, now used for all Maya EXR stitching."
         ]
       },
       {
         "heading": "VR review and dailies",
         "bullets": [
           "Built a UE 5.7 plugin that projects any shot onto a virtual venue dome for seated VR review, rolled out to artists through Perforce.",
-          "Fixed a 90-degree orientation mismatch between live VR review and panoramic dailies by tracing it in engine source, and shipped matched versions with an automated check.",
+          "Shipped matched versions of live VR review and panoramic dailies, with an automated check that keeps their orientation in sync, after tracing a 90-degree mismatch in engine source.",
           "Added venue-accurate 360 playback and WebXR headset viewing (three.js, tested on Quest 3) to the ftrack review player.",
-          "Fixed an FFmpeg bug that dropped 2 of every 40 frames in 60 fps 12K dailies, and added hold-still dailies, plate ordering and Rec.709 review stills."
+          "Added hold-still dailies, plate ordering and Rec.709 review stills to 60 fps 12K dailies, and stopped FFmpeg dropping 2 of every 40 frames."
         ]
       },
       {
@@ -67,7 +67,7 @@
           "Built Golaem crowd publishing in Maya for agents, behaviours and caches, with checks that catch missing frames, shaders and textures before the farm.",
           "Automated feather publishing from Maya to Houdini, with farm simulation and ftrack tracking.",
           "Built Alembic cache publishes and V-Ray proxy import that keeps shader assignments across model, rig and animation versions.",
-          "Fixed texture publishes that failed on assets with many UDIMs, and turned recurring lookdev and render problems into publish checks."
+          "Turned recurring lookdev and render problems into publish checks, and made texture publishes handle assets with many UDIMs."
         ]
       },
       {
