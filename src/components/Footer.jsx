@@ -3,7 +3,7 @@ import styles from './Footer.module.css';
 const socialLinks = [
   { href: 'https://github.com/stfnylim',                  label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/stfnylim/',        label: 'LinkedIn' },
-  { href: '/Stephanie_Lim_Pipeline_TD_Disney.pdf',        label: 'Resume', download: true },
+  { href: '/Stephanie_Lim_Resume.pdf',        label: 'Resume', download: true },
 ];
 
 export default function Footer() {
