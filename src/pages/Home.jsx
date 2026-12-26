@@ -19,7 +19,7 @@ function formatDate(iso) {
 const socialLinks = [
   { href: 'https://www.linkedin.com/in/stfnylim/',        label: 'LinkedIn' },
   { href: 'https://github.com/stfnylim',                  label: 'GitHub' },
-  { href: '/Stephanie_Lim_Pipeline_TD_Disney.pdf',        label: 'Resume ↓' },
+  { href: '/Stephanie_Lim_Resume.pdf',        label: 'Resume ↓' },
 ];
 
 export default function Home() {
@@ -41,7 +41,8 @@ export default function Home() {
             <h1 className={styles.name}>Stephanie Lim</h1>
             <p className={styles.tagline}>
               Pipeline TD making the repetitive parts of production less painful:
-              Maya and Golaem tools, publishing workflows, validation, and practical AI experiments.
+              Unreal rendering for dome films, Maya and Golaem tools, publishing workflows,
+              validation, and practical AI experiments.
             </p>
 
             <nav className={styles.socialLinks} aria-label="Social links">
@@ -112,7 +113,7 @@ export default function Home() {
           </p>
           <div className={styles.aboutStripLinks}>
             <Link to="/about" className={styles.socialLink}>More about me →</Link>
-            <a href="/Stephanie_Lim_Pipeline_TD_Disney.pdf" className={styles.socialLink}>
+            <a href="/Stephanie_Lim_Resume.pdf" className={styles.socialLink}>
               Resume ↓
             </a>
           </div>

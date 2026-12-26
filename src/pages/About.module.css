@@ -45,6 +45,15 @@
   line-height: 1.7;
 }
 
+.bio p a {
+  color: var(--color-text);
+  text-underline-offset: 3px;
+}
+
+.bio p a:hover {
+  color: var(--color-accent);
+}
+
 .bio strong {
   color: var(--color-text);
   font-weight: 500;

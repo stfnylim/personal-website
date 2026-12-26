@@ -7,6 +7,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import About from './pages/About';
+import Resume from './pages/Resume';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/blog"              element={<Blog />} />
         <Route path="/blog/:id"          element={<BlogPost />} />
         <Route path="/about"             element={<About />} />
+        <Route path="/resume"            element={<Resume />} />
         {/* Catch-all: redirect unknown paths back home */}
         <Route path="*"                  element={<Home />} />
       </Routes>

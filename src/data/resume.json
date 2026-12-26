@@ -1,0 +1,96 @@
+{
+  "name": "Stephanie Lim",
+  "title": "Pipeline Technical Director",
+  "contact": [
+    { "label": "stfnylim@gmail.com", "href": "mailto:stfnylim@gmail.com" },
+    { "label": "stephlim.info", "href": "https://stephlim.info" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/stfnylim/" },
+    { "label": "GitHub", "href": "https://github.com/stfnylim" }
+  ],
+  "summary": "Pipeline TD with four years at MakeMake Entertainment building publish, render and review tools for Maya, Houdini and Unreal. Owns Unreal rendering on the Deadline farm for Cosm’s 360-degree dome version of Star Wars: A New Hope.",
+  "highlights": [
+    "Built tools across the Unreal-to-dome render path: farm submission, automatic 360 stitching, dailies and seated VR review.",
+    "Turns recurring artist problems into tools and checks, from Golaem crowd publishes in Maya to Deadline fixes for stuck and crashing Unreal jobs."
+  ],
+  "credits": {
+    "intro": "Cosm’s dome versions of these films, for its 12K+ LED domes, made in Maya/V-Ray, Cinema 4D and Unreal, with Unreal doing more of the work on each film",
+    "items": [
+      { "title": "Star Wars: A New Hope", "note": "Cosm dome version", "when": "in production, opening March 2027" },
+      { "title": "Harry Potter and the Sorcerer’s Stone", "note": "Cosm dome version", "when": "May 2026" },
+      { "title": "Willy Wonka & the Chocolate Factory", "note": "Cosm dome version", "when": "November 2025" },
+      { "title": "The Matrix", "note": "Cosm dome version", "when": "June 2025" }
+    ]
+  },
+  "skills": [
+    { "label": "Languages", "text": "Python (main), JavaScript/TypeScript, MEL, HLSL/GLSL; working knowledge of C++ and C#" },
+    { "label": "Software", "text": "Maya, Houdini, Cinema 4D, Unreal Engine 5 (Movie Render Graph, Sequencer, C++ plugins), Nuke, V-Ray, OpenRV, Unity" },
+    { "label": "Pipeline", "text": "Deadline (custom plugins, Web Service API), ftrack, Perforce, Git, REST services, Golaem, Alembic, glTF, OpenEXR" },
+    { "label": "Also", "text": "React, three.js, WebXR, Meta Quest, PyTorch" }
+  ],
+  "experience": {
+    "company": "MakeMake Entertainment",
+    "role": "Pipeline Technical Director",
+    "place": "Santa Monica (remote)",
+    "dates": "Oct 2022 to present",
+    "areas": [
+      {
+        "heading": "Unreal 360 rendering",
+        "bullets": [
+          "Took a C++ cube-face-to-lat-long stitcher from prototype to production on the Deadline farm for Cosm’s 12K dome version of Star Wars: A New Hope. It matched the Nuke/CaraVR baseline within 1 px, with cleaner seams and true alpha.",
+          "Made stitching start on its own as soon as all six face renders reach a frame, replacing a manual submit after rendering.",
+          "Built the artist stitch submit app (Python/Qt) and its Deadline plugin, with local test stitches and a preflight that blocks incomplete inputs.",
+          "Cut 12K stitch time from 17.7 s to 10.0 s per frame by running 12 frames per worker, after profiling showed the job was I/O-bound.",
+          "Removed seam lines from overscan renders, added per-layer AOV selection and compression (a 2K frame went from 36.4 MB to 1.9 MB), and added an Unreal check that all six faces match before submit."
+        ]
+      },
+      {
+        "heading": "Render farm and Deadline",
+        "bullets": [
+          "Freed stuck Unreal render workers in 2 to 6 seconds instead of 10 to 12 minutes by tracing Deadline’s cancel hooks and killing the whole process tree.",
+          "Added early detection for Unreal out-of-memory crashes, which had been failing near the end of 4-hour jobs and restarting from frame 1.",
+          "Added live pool and group menus to the Unreal Deadline submitter in C++, pulled from the Deadline Web Service API.",
+          "Fixed tiled V-Ray renders that never stitched and added multipart EXR tile stitching, now used for all Maya EXR stitching."
+        ]
+      },
+      {
+        "heading": "VR review and dailies",
+        "bullets": [
+          "Built a UE 5.7 plugin that projects any shot onto a virtual venue dome for seated VR review, rolled out to artists through Perforce.",
+          "Fixed a 90-degree orientation mismatch between live VR review and panoramic dailies by tracing it in engine source, and shipped matched versions with an automated check.",
+          "Added venue-accurate 360 playback and WebXR headset viewing (three.js, tested on Quest 3) to the ftrack review player.",
+          "Fixed an FFmpeg bug that dropped 2 of every 40 frames in 60 fps 12K dailies, and added hold-still dailies, plate ordering and Rec.709 review stills."
+        ]
+      },
+      {
+        "heading": "Maya publishing, crowds and lookdev",
+        "bullets": [
+          "Built Golaem crowd publishing in Maya for agents, behaviours and caches, with checks that catch missing frames, shaders and textures before the farm.",
+          "Automated feather publishing from Maya to Houdini, with farm simulation and ftrack tracking.",
+          "Built Alembic cache publishes and V-Ray proxy import that keeps shader assignments across model, rig and animation versions.",
+          "Fixed texture publishes that failed on assets with many UDIMs, and turned recurring lookdev and render problems into publish checks."
+        ]
+      },
+      {
+        "heading": "Studio tools and infrastructure",
+        "bullets": [
+          "Rebuilt project and task folder creation across the storage API, task manager and front-end tool, so folders are now created automatically from ftrack.",
+          "Designed a Maya plug-in rollout that tests each package on the farm before release, with rollback.",
+          "Took over the studio’s glTF/GLB importer: a 500,000-triangle asset loads in about 3.5 seconds, and its 30-file test suite found three real bugs.",
+          "Built a storage manager and a shot tracker, React tools that production uses inside ftrack, added features to the bulk uploader, and added endpoints to the studio’s Python REST services.",
+          "Supported artists on Unreal 5.3 to 5.8 upgrades, Perforce streams and onboarding."
+        ]
+      }
+    ]
+  },
+  "projects": [
+    { "name": "Splat Stylizer", "meta": "Unity, Quest and web, 2026", "text": "Real-time watercolor and halftone styles for gaussian splats, shipped in a hackathon VR game for Quest and ported to the web in PlayCanvas.", "link": { "label": "Live demo", "href": "https://stfnylim.github.io/sensai-web-demo" } },
+    { "name": "PBR texture generator", "meta": "PyTorch, Maya plugin", "text": "A U-Net that predicts normal, roughness, displacement and AO maps from one photo, trained on 848,256 patches, with a Maya plugin that builds the V-Ray material." },
+    { "name": "Game jams", "meta": "2026", "text": "Two solo entries, Mighty Ember (GMTK Game Jam) and Bloomware (Interstellar Game Jam 9)." }
+  ],
+  "education": [
+    { "name": "California State University, Long Beach", "text": "BS Computer Science, BA Physics, 2017 to 2022" },
+    { "name": "Stanford University", "text": "XCS229 Machine Learning, Winter 2026" },
+    { "name": "Gnomon", "text": "Unreal Engine Shot Production, Fall 2025" },
+    { "name": "Academy Software Foundation", "text": "Summer Learning Program, Animation and VFX, Summer 2022. Maya, Python and UE5, mentored by ILM and DreamWorks artists." }
+  ]
+}

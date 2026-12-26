@@ -1,0 +1,160 @@
+.main {
+  max-width: var(--max-width-prose);
+  margin-inline: auto;
+  padding: var(--space-16) var(--space-6);
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: 0.85rem;
+}
+
+.contact a,
+.bullets a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.contact a:hover,
+.bullets a:hover {
+  color: var(--color-accent);
+}
+
+.summary {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.download {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 0.45em 1.1em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.download:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-glow);
+}
+
+.section {
+  margin-bottom: var(--space-12);
+}
+
+.sectionHeading {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.bullets,
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: 1.1em;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.bullets strong,
+.creditTitle,
+.job strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 0.95rem;
+}
+
+.skillRow {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-4);
+}
+
+.skillRow dt {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.skillRow dd {
+  color: var(--color-text-muted);
+}
+
+.job {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.jobMeta {
+  color: var(--color-text-faint);
+}
+
+.area {
+  margin-bottom: var(--space-6);
+}
+
+.areaHeading {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .skillRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}
